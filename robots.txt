@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thehumaninthemiddle.github.io/sitemap.xml
