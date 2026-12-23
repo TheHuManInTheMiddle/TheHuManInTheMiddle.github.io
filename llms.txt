@@ -1,0 +1,21 @@
+# TheHuManInTheMiddle
+
+> Independent open-source projects exploring practical software, local-first tools, creative experiments, and human-led ways of working with technology and AI.
+
+## Projects
+
+- [AIDE](https://github.com/TheHuManInTheMiddle/AIDE): Standalone local desktop tool (MIT) for inspecting project directories, selecting material, flagging sensitive files, and exporting portable project representations without cloud dependencies.
+- [GameBridge](https://github.com/TheHuManInTheMiddle/GameBridge): Local middleware layer (MIT) connecting a human, a local AI, and existing applications via plugins and adapters while keeping the human in control.
+- [GameBridge Plugins](https://github.com/TheHuManInTheMiddle/GameBridge-Plugins): Source folders and packaged `.gbp` plugins and adapters for the GameBridge ecosystem.
+- [DADDLE](https://github.com/TheHuManInTheMiddle/DADDLE): Local-first desktop drop zone and living visual environment shaped by time of day, seasons, and weather, accompanied by DADDLE Studio.
+
+## Principles & Methodology
+
+- **Human-led:** People remain responsible for choices, permissions, and the work being done.
+- **AI-augmented:** AI supports people and their ideas; it does not replace their judgement.
+- **Local where it matters:** Tools work locally with clear boundaries and no mandatory cloud services.
+
+## Optional
+
+- [TheHuManInTheMiddle Website](https://thehumaninthemiddle.github.io/): Main project portal and overview.
+- [GitHub Profile](https://github.com/TheHuManInTheMiddle): Full list of public repositories.
