@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameBridge Plugins — TheHuManInTheMiddle</title>
+  <meta name="description" content="Standalone plugins and adapters for the GameBridge ecosystem. Available as source folders for developers and self-contained .gbp packages for direct use.">
+  <link rel="canonical" href="https://thehumaninthemiddle.github.io/plugins.html">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090f18;
+      --surface: #111a26;
+      --surface-soft: #151f2c;
+      --text: #e8edf2;
+      --muted: #a6b2c0;
+      --line: #273545;
+      --cream: #eadbb5;
+      --cream-soft: #d9cba9;
+      --green: #00e995;
+      --green-soft: rgba(0, 233, 149, .12);
+      --max-width: 980px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 50% -18%, rgba(0, 233, 149, .065), transparent 42rem),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    a:focus-visible {
+      outline: 2px solid var(--cream);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
+    .wrap {
+      width: min(var(--max-width), calc(100% - 3rem));
+      margin-inline: auto;
+    }
+
+    .topnav {
+      padding: 1.25rem 0 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .topnav a:hover { color: var(--cream); }
+
+    header {
+      padding: clamp(3.8rem, 9vw, 6.2rem) 0 3.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      margin: 0 0 .85rem;
+      color: var(--green);
+      font-size: .76rem;
+      font-weight: 750;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--cream);
+      font-size: clamp(2.35rem, 7vw, 4.4rem);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+      font-weight: 720;
+    }
+
+    .intro {
+      max-width: 720px;
+      margin: 1.35rem 0 0;
+      color: var(--muted);
+      font-size: clamp(1.02rem, 2vw, 1.18rem);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-top: 1.6rem;
+    }
+
+    .action {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: .55rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: .9rem;
+      font-weight: 650;
+    }
+
+    .action-primary {
+      border-color: var(--green);
+      background: var(--green);
+      color: #06140f;
+    }
+
+    .action-primary:hover {
+      background: #35f5b0;
+      text-decoration: none;
+    }
+
+    .action-secondary:hover {
+      border-color: var(--green);
+      color: var(--green);
+      text-decoration: none;
+    }
+
+    main { padding: 3.25rem 0 4.25rem; }
+
+    section { margin: 0 0 3.4rem; }
+
+    h2 {
+      margin: 0 0 1rem;
+      color: var(--green);
+      font-size: 1.08rem;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    p {
+      margin: 0 0 1rem;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .card {
+      min-width: 0;
+      padding: 1.35rem 1.4rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .card h3 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .55rem;
+      margin: 0 0 .6rem;
+      color: var(--text);
+      font-size: 1.08rem;
+      line-height: 1.4;
+      font-weight: 680;
+    }
+
+    .card p {
+      margin: 0 0 .85rem;
+      font-size: .94rem;
+    }
+
+    .card p:last-child { margin-bottom: 0; }
+
+    .badge {
+      display: inline-block;
+      padding: .12rem .48rem;
+      border: 1px solid rgba(0, 233, 149, .28);
+      border-radius: 4px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .74rem;
+      font-weight: 650;
+    }
+
+    .card a {
+      color: var(--green);
+      font-size: .88rem;
+      font-weight: 650;
+    }
+
+    .card a:hover { text-decoration: underline; }
+
+    .plugin-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem 1.15rem;
+      margin-top: .75rem;
+      font-size: .88rem;
+    }
+
+    code {
+      padding: .12rem .34rem;
+      border-radius: 4px;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .88em;
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .9rem;
+      margin-top: 4.25rem;
+    }
+
+    .principle {
+      padding: 1.2rem 1.25rem 1.3rem;
+      border: 1px solid rgba(234, 219, 181, .19);
+      border-radius: 8px;
+      background: rgba(234, 219, 181, .075);
+    }
+
+    .principle h3 {
+      margin: 0 0 .4rem;
+      color: var(--cream);
+      font-size: .98rem;
+      font-weight: 700;
+    }
+
+    .principle p {
+      margin: 0;
+      color: #c4bdad;
+      font-size: .9rem;
+    }
+
+    footer {
+      padding: 1.4rem 0 2.4rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    footer .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .6rem 1.2rem;
+    }
+
+    footer a { color: var(--cream); font-weight: 650; }
+
+    @media (max-width: 680px) {
+      .grid-2, .principles { grid-template-columns: 1fr; }
+      .principles { margin-top: 3.3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topnav wrap" aria-label="Breadcrumb">
+    <a href="index.html">← TheHuManInTheMiddle</a>
+  </nav>
+
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">Plugins &amp; Extensions</p>
+      <h1>GameBridge Plugins</h1>
+      <p class="intro">
+        Standalone extensions and application adapters for the GameBridge ecosystem — keeping application-specific capabilities separate from the core middleware.
+      </p>
+      <div class="actions">
+        <a href="https://github.com/TheHuManInTheMiddle/GameBridge-Plugins" class="action action-primary" target="_blank" rel="noopener noreferrer">Explore on GitHub</a>
+        <a href="https://github.com/TheHuManInTheMiddle/GameBridge" class="action action-secondary" target="_blank" rel="noopener noreferrer">About GameBridge</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>How plugins are distributed</h2>
+      <p>
+        Every plugin in the repository is provided in two forms so both regular users and developers can work with it without friction:
+      </p>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Packaged <span class="badge">.gbp</span></h3>
+          <p>
+            Self-contained ZIP archives with bundled dependencies. Extract the downloaded ZIP and drop the <code>.gbp</code> file into GameBridge's plugins folder — no Python environment or manual <code>pip install</code> required.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Source folder <span class="badge">.py</span></h3>
+          <p>
+            Plain Python source folders intended for inspection, modification, and testing. Ideal if you want to customize behavior, audit how an adapter works, or build your own plugin from an existing example.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Available plugins</h2>
+      <p>
+        The collection grows over time as new tools and workflows are connected to GameBridge. Each plugin defines its own allowed actions and telemetry boundaries.
+      </p>
+      <div class="grid-2">
+        <article class="card">
+          <h3>AIDE Plugin <span class="badge">aide_plugin</span></h3>
+          <p>
+            Connects GameBridge to <a href="https://github.com/TheHuManInTheMiddle/AIDE" target="_blank" rel="noopener noreferrer">AIDE</a>. Allows an AI to read project manifests generated in <code>AIDE Box/scan/</code> and write structured Markdown reports through AIDE's sandboxed report writer.
+          </p>
+          <div class="plugin-links">
+            <a href="https://github.com/TheHuManInTheMiddle/GameBridge-Plugins/tree/main/aide_plugin" target="_blank" rel="noopener noreferrer">View source</a>
+            <a href="https://github.com/TheHuManInTheMiddle/GameBridge-Plugins/blob/main/aide_plugin.zip" target="_blank" rel="noopener noreferrer">Package ZIP</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Notepad Plugin <span class="badge">notepad_plugin</span></h3>
+          <p>
+            A focused reference adapter demonstrating safe, human-controlled interaction with an external desktop editor via subprocess boundaries rather than opaque screen automation.
+          </p>
+          <div class="plugin-links">
+            <a href="https://github.com/TheHuManInTheMiddle/GameBridge-Plugins/tree/main/notepad_plugin" target="_blank" rel="noopener noreferrer">View source</a>
+            <a href="https://github.com/TheHuManInTheMiddle/GameBridge-Plugins/blob/main/notepad_plugin.zip" target="_blank" rel="noopener noreferrer">Package ZIP</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Separation of responsibilities</h2>
+      <p>
+        Plugins never alter GameBridge's core loop, and GameBridge never hardcodes knowledge about specific applications. Permissions, channels, and explicit human approval determine what a plugin can read or execute at any moment.
+      </p>
+    </section>
+
+    <section class="principles" aria-label="Project principles">
+      <article class="principle">
+        <h3>Human-led</h3>
+        <p>People remain responsible for choices, permissions, and the work being done.</p>
+      </article>
+      <article class="principle">
+        <h3>AI-augmented</h3>
+        <p>AI supports people and their ideas; it does not replace their judgement.</p>
+      </article>
+      <article class="principle">
+        <h3>Local where it matters</h3>
+        <p>Projects explore local operation, independence, and clear boundaries.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>MIT License — TheHuManInTheMiddle</span>
+      <span>
+        <a href="index.html">Home</a> ·
+        <a href="https://github.com/TheHuManInTheMiddle" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+        <a href="llms.txt">llms.txt</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
+
