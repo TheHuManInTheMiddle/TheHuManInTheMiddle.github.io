@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A.I.D.E. User Manual — TheHuManInTheMiddle</title>
+  <meta name="description" content="Complete user manual for A.I.D.E. v1.1.0 (Archive · Identify · Determine · Export): scanning projects, filtering sensitive files, exporting packages, and configuring plugins.">
+  <link rel="canonical" href="https://thehumaninthemiddle.github.io/manuals/AIDE_User_Manual.html">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090f18;
+      --surface: #111a26;
+      --surface-soft: #151f2c;
+      --text: #e8edf2;
+      --muted: #a6b2c0;
+      --line: #273545;
+      --cream: #eadbb5;
+      --cream-soft: #d9cba9;
+      --orange: #ff781f;
+      --orange-soft: rgba(255, 120, 31, .12);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, .12);
+      --max-width: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 50% -18%, rgba(255, 120, 31, .07), transparent 42rem),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    a:focus-visible {
+      outline: 2px solid var(--cream);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 3rem));
+      margin-inline: auto;
+    }
+
+    nav.topnav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem 1.5rem;
+      padding: 1.2rem 0 0;
+      font-size: .88rem;
+      font-weight: 650;
+    }
+
+    nav.topnav a { color: var(--cream-soft); }
+    nav.topnav a:hover { color: var(--cream); }
+
+    header {
+      padding: clamp(3rem, 7vw, 5rem) 0 2.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      margin: 0 0 .75rem;
+      color: var(--orange);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--cream);
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      line-height: 1.08;
+      letter-spacing: -.05em;
+      font-weight: 720;
+    }
+
+    .subtitle {
+      margin: .55rem 0 0;
+      color: var(--orange);
+      font-size: 1rem;
+      font-weight: 650;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin: 1.25rem 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.9vw, 1.14rem);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 2.75rem;
+      padding: 3rem 0 1.5rem;
+      align-items: start;
+    }
+
+    aside.toc {
+      position: sticky;
+      top: 1.5rem;
+      padding: 1.15rem 1.2rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .toc-title {
+      margin: 0 0 .75rem;
+      color: var(--cream);
+      font-size: .76rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .toc ol {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .toc li {
+      margin-bottom: .42rem;
+    }
+
+    .toc li:last-child { margin-bottom: 0; }
+
+    .toc a { color: var(--muted); }
+    .toc a:hover { color: var(--orange); }
+
+    main { min-width: 0; }
+
+    section {
+      margin-bottom: 3.5rem;
+      scroll-margin-top: 1.5rem;
+    }
+
+    h2 {
+      margin: 0 0 .95rem;
+      padding-bottom: .55rem;
+      border-bottom: 1px solid var(--line);
+      color: var(--cream);
+      font-size: 1.42rem;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+
+    h2 .sec-num {
+      color: var(--orange);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .95em;
+      margin-right: .4rem;
+    }
+
+    h3 {
+      margin: 1.65rem 0 .6rem;
+      color: var(--text);
+      font-size: 1.08rem;
+      font-weight: 680;
+    }
+
+    p {
+      margin: 0 0 1rem;
+      color: var(--muted);
+    }
+
+    ul, ol.steps {
+      margin: 0 0 1.15rem;
+      padding-left: 1.35rem;
+      color: var(--muted);
+    }
+
+    li { margin-bottom: .45rem; }
+    li strong { color: var(--text); }
+
+    code {
+      padding: .12rem .36rem;
+      border: 1px solid rgba(255, 255, 255, .06);
+      border-radius: 4px;
+      background: var(--surface-soft);
+      color: var(--cream);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .87em;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: .1rem .42rem;
+      border: 1px solid var(--line);
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em;
+      font-weight: 650;
+    }
+
+    .callout {
+      margin: 1.25rem 0;
+      padding: 1rem 1.2rem;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--orange);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .callout strong { color: var(--text); }
+
+    .callout-warn {
+      border-left-color: var(--danger);
+      background: linear-gradient(90deg, var(--danger-soft), var(--surface) 45%);
+    }
+
+    figure.screenshot {
+      margin: 1.35rem 0 1.65rem;
+      padding: .85rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    figure.screenshot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, .06);
+    }
+
+    figure.screenshot.narrow img {
+      max-width: 640px;
+      margin-inline: auto;
+    }
+
+    figure.screenshot figcaption {
+      margin-top: .7rem;
+      color: var(--muted);
+      font-size: .86rem;
+      text-align: center;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .85rem;
+      margin: 1.1rem 0 1.35rem;
+    }
+
+    .card {
+      min-width: 0;
+      padding: 1.1rem 1.2rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .card h4 {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      margin: 0 0 .45rem;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 680;
+    }
+
+    .num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex: 0 0 auto;
+      border-radius: 999px;
+      background: var(--orange);
+      color: var(--bg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .8rem;
+      font-weight: 750;
+    }
+
+    .tag-badge {
+      margin-left: auto;
+      padding: .12rem .45rem;
+      border: 1px solid rgba(255, 120, 31, .28);
+      border-radius: 4px;
+      background: var(--orange-soft);
+      color: var(--orange);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .72rem;
+      font-weight: 650;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: .92rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.1rem 0 1.4rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
+      font-size: .93rem;
+    }
+
+    th, td {
+      padding: .75rem .95rem;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: var(--cream);
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+    td { color: var(--muted); }
+    td strong { color: var(--text); }
+
+    .sym {
+      display: inline-block;
+      min-width: 1.5rem;
+      color: var(--orange);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .75rem 1.5rem;
+      margin-top: 2rem;
+      padding: 1.4rem 0 2.4rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    footer a { color: var(--cream); font-weight: 650; }
+    footer a:hover { color: var(--cream-soft); }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; gap: 2rem; }
+      aside.toc { position: static; }
+    }
+
+    @media (max-width: 680px) {
+      .container { width: min(var(--max-width), calc(100% - 2rem)); }
+      .grid-2 { grid-template-columns: 1fr; }
+      footer { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topnav" aria-label="Breadcrumb">
+      <a href="../aide.html">← A.I.D.E. Overview</a>
+      <a href="../index.html">TheHuManInTheMiddle</a>
+    </nav>
+
+    <header>
+      <div class="eyebrow">Documentation · v1.1.0</div>
+      <h1>A.I.D.E. User Manual</h1>
+      <div class="subtitle">Archive · Identify · Determine · Export</div>
+      <p class="lead">
+        See what is inside a project, choose what matters, protect sensitive files, and export a clean, portable package in a form you control.
+      </p>
+    </header>
+
+    <div class="layout">
+      <aside class="toc" aria-label="Table of contents">
+        <div class="toc-title">Contents</div>
+        <ol>
+          <li><a href="#what-is-aide">What AIDE is</a></li>
+          <li><a href="#quick-start">Quick start</a></li>
+          <li><a href="#interface">The interface</a></li>
+          <li><a href="#file-tree">File tree &amp; selection</a></li>
+          <li><a href="#sensitive-files">Sensitive files</a></li>
+          <li><a href="#export-formats">Export formats</a></li>
+          <li><a href="#settings">General settings</a></li>
+          <li><a href="#plugin-settings">Plugin settings</a></li>
+          <li><a href="#plugins-gamebridge">Plugins &amp; GameBridge</a></li>
+          <li><a href="#building-exe">Building an .exe</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+        </ol>
+      </aside>
+
+      <main>
+        <section id="what-is-aide">
+          <h2><span class="sec-num">01</span> What AIDE is</h2>
+          <p>
+            AIDE is a standalone local desktop application. It scans one or more project folders, displays them as an interactive folder tree with checkboxes on every folder and file, and builds a portable package from the items you choose to include.
+          </p>
+          <p>
+            The resulting package can serve as project documentation, an archive snapshot to compare against later, or structured context for another person or an external AI tool.
+          </p>
+          <div class="callout">
+            <strong>Local and non-destructive by design:</strong> AIDE requires no internet connection and no external AI service. It never deletes, moves, or overwrites your source files — everything it writes goes into the export folder you choose.
+          </div>
+        </section>
+
+        <section id="quick-start">
+          <h2><span class="sec-num">02</span> Quick start</h2>
+          <ol class="steps">
+            <li><strong>Choose Source Folder.</strong> Pick your project folder. Repeat to add multiple source folders into the same package.</li>
+            <li><strong>Scan</strong> (<kbd>Ctrl</kbd> + <kbd>S</kbd>). AIDE scans the directory tree, classifies files, and flags potential secrets.</li>
+            <li><strong>Review the tree.</strong> Untick anything that should stay out, or click a folder checkbox to cycle between full inclusion, folder-name-only inclusion, and exclusion. Sensitive files start unticked.</li>
+            <li><strong>Choose Export Folder</strong> and select your desired output format in the dropdown at the top right.</li>
+            <li><strong>Preview</strong> (<kbd>Ctrl</kbd> + <kbd>P</kbd>) lets you inspect the exact export structure and contents before writing anything to disk.</li>
+            <li><strong>Build Package</strong> (<kbd>Ctrl</kbd> + <kbd>B</kbd>). If an output file already exists, AIDE asks whether to overwrite, create a versioned copy, or skip.</li>
+            <li><strong>Inspect your output.</strong> Packages are written to a format subfolder inside <code>AIDE Box/</code>, alongside a JSON scan manifest in <code>AIDE Box/scan/</code>.</li>
+          </ol>
+        </section>
+
+        <section id="interface">
+          <h2><span class="sec-num">03</span> The interface</h2>
+          <p>
+            The numbered callouts on the main window correspond to the ten functional areas below.
+          </p>
+
+          <figure class="screenshot">
+            <img src="assets/aide_main_window.png" alt="AIDE v1.1.0 main window with ten numbered interface areas">
+            <figcaption>A.I.D.E. v1.1.0 main window — numbered areas 1 through 10.</figcaption>
+          </figure>
+
+          <div class="grid-2">
+            <div class="card">
+              <h4><span class="num-badge">1</span> Main controls</h4>
+              <p>Status indicator and message, the export-format dropdown, <strong>Scan</strong>, <strong>Cancel</strong> (aborts a running scan), and <strong>Build Package</strong>.</p>
+            </div>
+            <div class="card">
+              <h4><span class="num-badge">2</span> Scan &amp; selection controls</h4>
+              <p>Add or remove source folders, pick the export folder, open <strong>Preview</strong>, <strong>Clear</strong> the workspace, select/deselect all or a whole category, and toggle <strong>Show Binary Files</strong>.</p>
+            </div>
+            <div class="card">
+              <h4><span class="num-badge">3</span> Source folders &amp; filter</h4>
+              <p>Lists active source directories and provides a live filter that matches file names, relative paths, and categories without changing your checkbox selections.</p>
+            </div>
+            <div class="card">
+              <h4><span class="num-badge">4</span> File tree</h4>
+              <p>Shows every scanned folder and file with size, category, and status. Click any checkbox to control what enters the package.</p>
+            </div>
+            <div class="card">
+              <h4><span class="num-badge">5</span> Settings</h4>
+              <p>Opens global application settings: ignored folders and files, sensitive file patterns, default export folder and format, language, and keyboard shortcuts.</p>
+            </div>
+            <div class="card">
+              <h4><span class="num-badge">6</span> Plugin Settings</h4>
+              <p>Opens dynamic, plugin-specific configuration options. If a plugin format is selected in the dropdown, Plugin Settings opens directly on that plugin.</p>
+            </div>
+            <div class="card">
+              <h4><span class="num-badge">7</span> Status</h4>
+              <p>Displays the target export folder, total files found, included count, excluded count, sensitive file count (highlighted in red when above zero), and live progress bar.</p>
+            </div>
+            <div class="card">
+              <h4><span class="num-badge">8</span> Log</h4>
+              <p>Timestamped activity log recording loaded plugins, scans, skipped or unreadable files, warnings, and written export paths.</p>
+            </div>
+            <div class="card">
+              <h4><span class="num-badge">9</span> Lock Selection</h4>
+              <p>Freezes your current checkboxes and disables re-scanning so an accidental click cannot alter a curated selection before export.</p>
+            </div>
+            <div class="card">
+              <h4><span class="num-badge">10</span> Status line &amp; version</h4>
+              <p>Shows the latest operational feedback from AIDE on the left and the installed application version on the right.</p>
+            </div>
+          </div>
+
+          <p>
+            <strong>Note:</strong> Clicking <strong>Clear</strong> only resets AIDE's current workspace list. No files on your disk are ever modified or deleted.
+          </p>
+        </section>
+
+        <section id="file-tree">
+          <h2><span class="sec-num">04</span> File tree &amp; selection</h2>
+          <p>
+            Click any file row to tick or untick it. Clicking a folder checkbox cycles its subtree cleanly, and folders display one of four visual states:
+          </p>
+
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 90px;">Symbol</th>
+                <th>State &amp; meaning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="sym">☑</span></td>
+                <td><strong>Fully included:</strong> The folder and all non-sensitive files inside it are included in the export.</td>
+              </tr>
+              <tr>
+                <td><span class="sym">☐</span></td>
+                <td><strong>Excluded:</strong> Nothing inside this folder is included in the export.</td>
+              </tr>
+              <tr>
+                <td><span class="sym">◪</span></td>
+                <td><strong>Partially included:</strong> Some files or subfolders inside are ticked while others are unticked.</td>
+              </tr>
+              <tr>
+                <td><span class="sym">▣</span></td>
+                <td><strong>Folder structure only:</strong> The folder's directory name appears in the exported file tree for architectural context, but none of its files are included.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Categories &amp; filtering</h3>
+          <p>
+            AIDE classifies files into <strong>Code</strong>, <strong>Text</strong>, <strong>Config/Data</strong>, <strong>Web</strong>, <strong>Document</strong>, <strong>Image</strong>, <strong>Binary</strong>, and <strong>Unknown</strong>. Choose a category in the toolbar dropdown and click <strong>Select Category</strong> or <strong>Deselect Category</strong> to toggle all matching files at once.
+          </p>
+          <p>
+            Typing in the <strong>Filter</strong> bar narrows what is visible in the tree without losing any existing selections.
+          </p>
+
+          <h3>Ignored folders &amp; hidden files</h3>
+          <p>
+            Directories such as <code>.git</code>, <code>__pycache__</code>, <code>node_modules</code>, <code>venv</code>, <code>build</code>, and <code>dist</code> are skipped during scans by default. Dotfiles and hidden files are omitted unless enabled in <strong>Settings</strong>.
+          </p>
+        </section>
+
+        <section id="sensitive-files">
+          <h2><span class="sec-num">05</span> Sensitive files</h2>
+          <p>
+            Files matching common secret patterns — such as <code>.env</code>, <code>credentials.json</code>, <code>secrets.json</code>, <code>*.pem</code>, <code>*.key</code>, or names containing <code>password</code> or <code>secret</code> — are automatically flagged with <code>⚠</code> and the status <strong>Sensitive</strong>. Even hidden <code>.env</code> files are detected and flagged.
+          </p>
+          <div class="callout callout-warn">
+            <strong>Always unticked by default:</strong> AIDE never includes a sensitive file automatically. If you deliberately tick one, Preview highlights it before you build. Exported packages also strip your absolute local filesystem path — only the project folder name is kept.
+          </div>
+        </section>
+
+        <section id="export-formats">
+          <h2><span class="sec-num">06</span> Export formats</h2>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 170px;">Format</th>
+                <th>What gets created</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>markdown</code></td>
+                <td>A single <code>.md</code> file containing the project tree followed by every ticked file inside fenced code blocks.</td>
+              </tr>
+              <tr>
+                <td><code>text</code></td>
+                <td>The complete project package formatted as plain <code>.txt</code>.</td>
+              </tr>
+              <tr>
+                <td><code>tree</code></td>
+                <td>Only the ASCII directory structure of your selected files and <code>▣</code> folders, with no file contents.</td>
+              </tr>
+              <tr>
+                <td><code>json</code></td>
+                <td>Structured metadata only: relative paths, sizes, categories, and sensitivity flags.</td>
+              </tr>
+              <tr>
+                <td><strong>Plugin formats</strong></td>
+                <td>Additional formats provided by plugins in <code>plugins/</code>, such as <code>md2pdf</code>, <code>zip</code>, <code>gbp</code>, and <code>exe</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            Every export also updates the JSON manifest in <code>AIDE Box/scan/</code>. Binary files, images, and documents (such as PDF or DOCX) can appear in the file tree, while their raw binary bytes are omitted from text-based exports.
+          </p>
+        </section>
+
+        <section id="settings">
+          <h2><span class="sec-num">07</span> General settings</h2>
+          <p>
+            Click <strong>Settings</strong> in the toolbar to customize AIDE's core behavior:
+          </p>
+          <ul>
+            <li><strong>Ignore rules &amp; sensitive patterns:</strong> Comma-separated folder names, filenames, and wildcard patterns for skipped directories and secret detection.</li>
+            <li><strong>Defaults:</strong> Pre-selected export format and default target folder so you do not have to pick them on every session.</li>
+            <li><strong>Scan behavior:</strong> Toggle whether binary files and hidden files are shown, and whether non-sensitive files start ticked after a scan.</li>
+            <li><strong>Language:</strong> Leave blank to match your operating system language automatically, or pick a specific UI locale.</li>
+            <li><strong>Keyboard shortcuts:</strong> Rebind the default shortcuts (<kbd>Ctrl</kbd> + <kbd>S</kbd> scan, <kbd>Ctrl</kbd> + <kbd>B</kbd> build package, <kbd>Ctrl</kbd> + <kbd>P</kbd> preview).</li>
+          </ul>
+          <p>
+            General settings are stored locally in your user profile and restored automatically the next time AIDE starts.
+          </p>
+        </section>
+
+        <section id="plugin-settings">
+          <h2><span class="sec-num">08</span> Plugin settings</h2>
+          <p>
+            Starting in v1.1.0 (Plugin API v2), plugins can declare their own typed configuration schemas. Clicking <strong>Plugin Settings</strong> opens a dedicated dialog that generates controls dynamically for each installed plugin — no manual JSON editing required.
+          </p>
+
+          <figure class="screenshot narrow">
+            <img src="assets/aide_plugin_settings.png" alt="AIDE Plugin Settings window showing dynamic options for AIDE EXE Builder">
+            <figcaption>Plugin Settings window — showing dynamic build options for AIDE EXE Builder.</figcaption>
+          </figure>
+
+          <h3>How Plugin Settings works</h3>
+          <ul>
+            <li><strong>Smart pre-selection:</strong> If a plugin format (such as <code>exe</code> or <code>md2pdf</code>) is active in the main export dropdown, clicking <strong>Plugin Settings</strong> opens directly to that plugin.</li>
+            <li><strong>Supported control types:</strong> Plugins can expose boolean switches, dropdown selectors, text inputs, numeric fields, file pickers (such as choosing an <code>.ico</code> file), and multi-select folder/item checklists.</li>
+            <li><strong>Local persistence:</strong> Values are validated and stored per plugin in your local user profile (<code>~/.aide/plugin_settings/</code>) and passed automatically to the plugin whenever you run <strong>Build Package</strong>.</li>
+          </ul>
+
+          <h3>AIDE EXE Builder settings <span class="tag-badge" style="vertical-align: middle; margin-left: .4rem;">exe</span></h3>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 260px;">Setting</th>
+                <th>What it controls</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Build as a single standalone executable (<code>--onefile</code>)</strong></td>
+                <td>When enabled, bundles everything into a single <code>.exe</code> file. When disabled, builds a directory layout (<code>.exe</code> + <code>_internal/</code>) that starts faster and triggers fewer antivirus false positives.</td>
+              </tr>
+              <tr>
+                <td><strong>Window mode (console window)</strong></td>
+                <td>Choose whether the built executable hides the console window automatically when a GUI library (like Tkinter, PyQt, or Pygame) is detected, always hides it, or keeps a console window open for CLI tools and debugging.</td>
+              </tr>
+              <tr>
+                <td><strong>Include extended stdlib for .gbp/plugin hosts</strong></td>
+                <td>Bundles standard library modules (<code>xml</code>, <code>html</code>, <code>email</code>, <code>http</code>, <code>urllib</code>, <code>secrets</code>, <code>uuid</code>, <code>sqlite3</code>, <code>csv</code>, <code>ssl</code>) that PyInstaller would otherwise omit if the main app does not import them directly — essential when building apps that load external <code>.gbp</code> plugins.</td>
+              </tr>
+              <tr>
+                <td><strong>Application icon (<code>.ico</code>)</strong></td>
+                <td>Optional path to a Windows <code>.ico</code> file embedded directly into the generated <code>.exe</code> for Explorer and taskbar icons.</td>
+              </tr>
+              <tr>
+                <td><strong>Extra data folders to bundle (<code>--add-data</code>)</strong></td>
+                <td>Multi-select checklist of top-level project folders (such as <code>assets/</code>, <code>locales/</code>, or <code>docs/</code>) to pack inside the PyInstaller bundle so resource paths resolve automatically at runtime.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Markdown to PDF settings <span class="tag-badge" style="vertical-align: middle; margin-left: .4rem;">md2pdf</span></h3>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 260px;">Setting</th>
+                <th>What it controls</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Page breaks between files</strong></td>
+                <td>Start each exported source file on a fresh PDF page for clean separation, or let files flow continuously to keep page counts compact.</td>
+              </tr>
+              <tr>
+                <td><strong>Page format &amp; margins</strong></td>
+                <td>Select standard paper size (such as <strong>A4</strong> or <strong>Letter</strong>) and adjust page margins for reading on screen or printing.</td>
+              </tr>
+              <tr>
+                <td><strong>Code &amp; typography layout</strong></td>
+                <td>Controls font sizing and fenced code-block formatting so long source files wrap cleanly without clipping.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>
+            <strong>Per-project overrides:</strong> If a project-specific configuration file (such as <code>&lt;project&gt;.build_config.json</code> in <code>AIDE Box/exe/</code>) explicitly sets a field, that per-project override takes precedence over the global Plugin Settings value.
+          </p>
+        </section>
+
+        <section id="plugins-gamebridge">
+          <h2><span class="sec-num">09</span> Plugins &amp; GameBridge</h2>
+          <p>
+            Plugins live in the <code>plugins/</code> directory next to AIDE, with one subfolder per plugin. A plugin can be either a plain Python folder (<code>main_plugin.py</code>) for inspection and editing, or a self-contained <code>.gbp</code> archive with bundled dependencies.
+          </p>
+          <p>
+            AIDE discovers plugins automatically at startup. If a plugin has a syntax or dependency error, AIDE logs the issue and skips it without affecting the rest of the application. Plugins can add export formats and custom settings, but they never have permission to delete your source files or alter your tree selections. See <code>docs/PLUGIN_GUIDE.md</code> to build your own.
+          </p>
+
+          <h3>Using AIDE with GameBridge</h3>
+          <p>
+            AIDE works seamlessly alongside <a href="../plugins.html">GameBridge</a>. Every scan writes an up-to-date JSON manifest to <code>AIDE Box/scan/</code>, and GameBridge's <code>aide_plugin</code> reads those manifests and writes structured reports back into <code>AIDE Box/reports/</code> without giving external AI tools direct write access to your project folders.
+          </p>
+        </section>
+
+        <section id="building-exe">
+          <h2><span class="sec-num">10</span> Building an .exe with EXE Builder</h2>
+          <p>
+            The <code>exe</code> export format packages a Python project into a standalone Windows executable using PyInstaller inside an isolated temporary virtual environment.
+          </p>
+          <ol class="steps">
+            <li>Scan your Python project and untick external runtime folders that should sit beside the executable (such as <code>assets/</code>, <code>locales/</code>, or <code>plugins/</code>), or tick them under <strong>Extra data folders</strong> in <strong>Plugin Settings</strong> if you want them bundled inside.</li>
+            <li>Open <strong>Plugin Settings</strong> to choose your <code>.ico</code> icon, window mode, single-file vs. directory output, and extended stdlib modules.</li>
+            <li>Select <code>exe</code> in the export format dropdown and click <strong>Build Package</strong>.</li>
+            <li>Monitor progress in the <strong>Log</strong> panel. The first build downloads required build packages into a temporary environment and leaves your system Python untouched.</li>
+            <li>Collect your built program from <code>AIDE Box/exe/</code> and place any unbundled runtime folders next to <code>&lt;project&gt;.exe</code>.</li>
+          </ol>
+          <ul>
+            <li><strong>Requirements:</strong> Python 3.8 or newer installed on the machine. Dependencies are read from a ticked <code>requirements.txt</code>, or auto-detected and saved as <code>&lt;project&gt;.requirements.txt</code> for easy editing.</li>
+            <li><strong>Privacy:</strong> Sensitive files are never copied into a build environment.</li>
+          </ul>
+          <div class="callout">
+            <strong>Antivirus note:</strong> Single-file (<code>--onefile</code>) executables extract themselves into a temporary folder at launch and are occasionally flagged as false positives by antivirus scanners. Switching off <strong>--onefile</strong> in Plugin Settings creates a standard folder build (<code>.exe</code> + <code>_internal/</code>) that starts faster and avoids most false positives.
+          </div>
+        </section>
+
+        <section id="troubleshooting">
+          <h2><span class="sec-num">11</span> Troubleshooting</h2>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 260px;">Symptom</th>
+                <th>How to resolve it</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Selection is locked</strong></td>
+                <td>Toggle off <strong>Lock Selection</strong> in the bottom-left corner before scanning again or changing checkboxes.</td>
+              </tr>
+              <tr>
+                <td><strong>No export folder selected</strong></td>
+                <td>Click <strong>Choose Export Folder</strong> (or configure a default folder in <strong>Settings</strong>) before clicking <strong>Build Package</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Expected file is missing</strong></td>
+                <td>Check your ignore rules in <strong>Settings</strong>, and verify whether <strong>Show Binary Files</strong> or hidden files are enabled.</td>
+              </tr>
+              <tr>
+                <td><strong>File could not be read</strong></td>
+                <td>Check the <strong>Log</strong> panel for the exact filename and encoding/permission reason. AIDE skips unreadable files and completes the rest of the scan.</td>
+              </tr>
+              <tr>
+                <td><strong>EXE build stops immediately</strong></td>
+                <td>The <strong>Log</strong> panel lists missing prerequisites such as a system Python installation or a valid entry script (e.g. <code>main.py</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Built .exe misses a module</strong></td>
+                <td>Enable <strong>Include extended stdlib</strong> in <strong>Plugin Settings</strong>, add the package to <code>&lt;project&gt;.requirements.txt</code>, or add it to <code>hidden_imports</code> in <code>&lt;project&gt;.build_config.json</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <span>A.I.D.E. v1.1.0 · MIT License — TheHuManInTheMiddle</span>
+      <span>
+        <a href="../aide.html">A.I.D.E. Overview</a> ·
+        <a href="../index.html">Home</a> ·
+        <a href="https://github.com/TheHuManInTheMiddle/AIDE" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>

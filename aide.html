@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A.I.D.E. — Local Project Inspection &amp; Export Tool | TheHuManInTheMiddle</title>
+<meta name="description" content="A.I.D.E. is a local-first desktop tool for inspecting project folders, reviewing sensitive files, and creating clean, portable project packages.">
+<meta name="author" content="TheHuManInTheMiddle">
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://thehumaninthemiddle.github.io/aide.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TheHuManInTheMiddle">
+<meta property="og:title" content="A.I.D.E. — Local Project Inspection &amp; Export Tool">
+<meta property="og:description" content="A local-first desktop tool for inspecting project folders, reviewing sensitive files, and creating clean, portable project packages.">
+<meta property="og:url" content="https://thehumaninthemiddle.github.io/aide.html">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A.I.D.E. — Local Project Inspection &amp; Export Tool">
+<meta name="twitter:description" content="A local-first desktop tool for inspecting project folders, reviewing sensitive files, and creating clean, portable project packages.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090f18;
+      --surface: #111a26;
+      --surface-soft: #151f2c;
+      --text: #e8edf2;
+      --muted: #a6b2c0;
+      --line: #273545;
+      --cream: #eadbb5;
+      --cream-soft: #d9cba9;
+      --orange: #ff781f;
+      --orange-soft: rgba(255, 120, 31, .12);
+      --max-width: 980px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 50% -18%, rgba(255, 120, 31, .07), transparent 42rem),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    a:focus-visible {
+      outline: 2px solid var(--cream);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 3rem));
+      margin-inline: auto;
+    }
+
+    nav {
+      padding: 1.2rem 0 0;
+      font-size: .88rem;
+      font-weight: 650;
+    }
+
+    nav a { color: var(--cream-soft); }
+    nav a:hover { color: var(--cream); }
+
+    header {
+      padding: clamp(3.5rem, 9vw, 6rem) 0 3.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      margin: 0 0 .85rem;
+      color: var(--orange);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--cream);
+      font-size: clamp(2.35rem, 7vw, 4.2rem);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+      font-weight: 720;
+    }
+
+    .subtitle {
+      margin: .55rem 0 0;
+      color: var(--orange);
+      font-size: 1rem;
+      font-weight: 650;
+    }
+
+    .lead {
+      max-width: 690px;
+      margin: 1.35rem 0 0;
+      color: var(--muted);
+      font-size: clamp(1.02rem, 2vw, 1.16rem);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: .62rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: .9rem;
+      font-weight: 650;
+      transition: border-color .15s ease, background-color .15s ease;
+    }
+
+    .btn-primary {
+      color: var(--bg);
+      background: var(--orange);
+      border-color: var(--orange);
+    }
+
+    .btn-primary:hover {
+      background: #ff944d;
+      border-color: #ff944d;
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      color: var(--cream);
+      background: var(--surface);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cream-soft);
+      text-decoration: none;
+    }
+
+    main { padding: 3.5rem 0 1rem; }
+
+    section { margin-bottom: 3.5rem; }
+
+    h2 {
+      margin: 0 0 1rem;
+      color: var(--text);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+
+    p {
+      margin: 0 0 1rem;
+      color: var(--muted);
+    }
+
+    .flow-bar {
+      margin: 1.35rem 0;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--orange);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 650;
+      text-align: center;
+      letter-spacing: .01em;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .9rem;
+      margin-top: 1.1rem;
+    }
+
+    .card {
+      min-width: 0;
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .card h3 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      margin: 0 0 .65rem;
+      color: var(--text);
+      font-size: 1.05rem;
+      line-height: 1.35;
+      font-weight: 680;
+    }
+
+    .badge {
+      flex: 0 0 auto;
+      padding: .15rem .5rem;
+      border: 1px solid rgba(255, 120, 31, .28);
+      border-radius: 4px;
+      background: var(--orange-soft);
+      color: var(--orange);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .72rem;
+      font-weight: 650;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: .93rem;
+    }
+
+    code {
+      padding: .12rem .34rem;
+      border-radius: 4px;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .88em;
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .9rem;
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .principles h3 {
+      margin: 0 0 .4rem;
+      color: var(--text);
+      font-size: .98rem;
+      font-weight: 700;
+    }
+
+    .principles p {
+      margin: 0;
+      font-size: .9rem;
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .75rem 1.5rem;
+      margin-top: 3.5rem;
+      padding: 1.4rem 0 2.4rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    footer a { color: var(--cream); font-weight: 650; }
+    footer a:hover { color: var(--cream-soft); }
+
+    @media (max-width: 680px) {
+      .container { width: min(var(--max-width), calc(100% - 2rem)); }
+      .grid-2, .principles { grid-template-columns: 1fr; }
+      .principles { margin-top: 3rem; }
+      .card h3 { align-items: flex-start; }
+      footer { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="index.html">← TheHuManInTheMiddle</a>
+    </nav>
+
+    <header>
+      <div class="eyebrow">Local Project Tool</div>
+      <h1>A.I.D.E.</h1>
+      <div class="subtitle">Archive · Identify · Determine · Export</div>
+      <p class="lead">
+        A standalone desktop tool for inspecting project folders, spotting sensitive files before they slip out, and turning messy directories into clean, portable context.
+      </p>
+      <div class="actions">
+        <a href="https://github.com/TheHuManInTheMiddle/AIDE" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Explore on GitHub</a>
+        <a href="manuals/AIDE_User_Manual.html" class="btn btn-secondary">User Manual</a>
+        <a href="index.html" class="btn btn-secondary">All Projects</a>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <h2>How it works</h2>
+        <p>
+          As folders grow, it gets harder to see what is actually inside — or safely hand a project over to documentation, another person, or an AI tool. AIDE puts human review ahead of export:
+        </p>
+        <div class="flow-bar">
+          See it &rarr; Choose it &rarr; Inspect it &rarr; Protect it &rarr; Export it
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Visual Tree &amp; Selective Control <span class="badge">Determine</span></h3>
+            <p>
+              Browse your folder hierarchy with interactive checkboxes, filter by file type or name, and include either full file contents or folder-only structure views before generating a package.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Built-in Privacy Safeguards <span class="badge">Protect</span></h3>
+            <p>
+              Files matching sensitive patterns such as <code>.env</code>, keys, or certificates are flagged and unchecked by default. Exported packages strip absolute local paths so machine details stay private.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Exports &amp; Extensible Plugins</h2>
+        <p>
+          Out of the box, AIDE exports structured Markdown, plain text, ASCII folder trees, and JSON metadata — and extends cleanly through self-contained <code>.gbp</code> plugins with dynamic settings:
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Included Plugin Suite <span class="badge">API v2</span></h3>
+            <p>
+              Ships with modular plugins for Markdown-to-PDF rendering (<code>md2pdf</code>), structured ZIP snapshots, standalone Windows <code>.exe</code> builds, and self-contained <code>.gbp</code> packaging.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Source &amp; Windows Release <span class="badge">Local</span></h3>
+            <p>
+              Available both as readable Python source code and as a standalone Windows release with bundled <code>.gbp</code> plugins — plus a headless CLI mode for automation and <a href="plugins.html">GameBridge</a> workflows.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="principles">
+        <div>
+          <h3>Human-led</h3>
+          <p>People remain responsible for choices, permissions, and the work being done.</p>
+        </div>
+        <div>
+          <h3>AI-augmented</h3>
+          <p>AI supports people and their ideas; it does not replace their judgement.</p>
+        </div>
+        <div>
+          <h3>Local where it matters</h3>
+          <p>Scanning, filtering, and packaging stay on your machine with zero cloud dependencies.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <span>MIT License — TheHuManInTheMiddle</span>
+      <span>
+        <a href="index.html">Home</a> ·
+        <a href="manuals/AIDE_User_Manual.html">Manual</a> ·
+        <a href="https://github.com/TheHuManInTheMiddle/AIDE" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+        <a href="llms.txt">llms.txt</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>
