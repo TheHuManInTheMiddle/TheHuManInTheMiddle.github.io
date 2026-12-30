@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D.A.D.D.L.E. User Manual — TheHuManInTheMiddle</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090f18;
+      --surface: #111a26;
+      --surface-soft: #151f2c;
+      --text: #e8edf2;
+      --muted: #a6b2c0;
+      --line: #273545;
+      --cream: #eadbb5;
+      --cream-soft: #d9cba9;
+      --magenta: #ff45c8;
+      --magenta-soft: rgba(255, 69, 200, 0.12);
+      --max-width: 980px;
+      --code-bg: #080d1a;
+      --warn: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    a {
+      color: var(--magenta);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--cream);
+      text-decoration: underline;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: rgba(9, 15, 24, 0.94);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 14px;
+    }
+
+    .topbar-brand {
+      color: var(--cream);
+      font-weight: 600;
+    }
+
+    .topbar-inner > a {
+      color: var(--cream);
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .doc-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--magenta-soft);
+      border: 1px solid rgba(255, 69, 200, 0.38);
+      color: var(--magenta);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      color: var(--cream);
+      font-size: 36px;
+      line-height: 1.2;
+      margin: 0 0 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: var(--magenta);
+      font-weight: 600;
+      margin: 0 0 14px;
+    }
+
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      margin: 0 0 32px;
+      max-width: 740px;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 44px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--cream);
+      margin: 0 0 12px;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 8px 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 14.5px;
+    }
+
+    .toc-grid li span {
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12.5px;
+      margin-right: 6px;
+    }
+
+    .part-divider {
+      margin: 56px 0 28px;
+      padding: 10px 16px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--magenta);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--magenta);
+    }
+
+    section {
+      margin-bottom: 48px;
+      scroll-margin-top: 72px;
+    }
+
+    h2 {
+      font-size: 24px;
+      color: var(--cream);
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    h2 .sec-num {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 15px;
+      color: var(--magenta);
+      font-weight: 700;
+    }
+
+    h3 {
+      font-size: 18px;
+      margin: 26px 0 10px;
+      color: var(--cream-soft);
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    ul, ol {
+      margin: 0 0 16px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--cream-soft);
+    }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px 18px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #cbd5e1;
+      margin: 16px 0 20px;
+    }
+
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--magenta);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 18px 0;
+      font-size: 15px;
+    }
+
+    .callout.warn {
+      border-left-color: var(--warn);
+    }
+
+    .callout strong {
+      color: var(--cream);
+    }
+
+    figure {
+      margin: 22px 0 26px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      display: block;
+      margin: 0 auto;
+    }
+
+    figure.narrow img {
+      max-width: 444px;
+    }
+
+    figcaption {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 14.5px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: var(--cream);
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--cream);
+      font-weight: 700;
+    }
+
+    @media (max-width: 600px) {
+      .topbar-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .container {
+        padding: 28px 18px 56px;
+      }
+
+      h1 {
+        font-size: 30px;
+      }
+
+      h2 {
+        font-size: 21px;
+      }
+
+      .toc {
+        padding: 18px;
+      }
+
+      .toc-grid {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../daddle.html">← D.A.D.D.L.E. Overview</a>
+      <span class="topbar-brand">TheHuManInTheMiddle</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <span class="doc-badge">Documentation · App &amp; Studio v0.9</span>
+    <h1>D.A.D.D.L.E. User Manual</h1>
+    <p class="subtitle">Drag · And · Drop · Detect · Launch · Event</p>
+    <p class="lead">
+      A standalone local desktop drop zone and living visual scene paired with D.A.D.D.L.E. Studio — a browser-based workshop for building transparent <code>444 × 790</code> animations and backgrounds without external animation software.
+    </p>
+
+    <nav class="toc" aria-label="Table of Contents">
+      <p class="toc-title">Contents</p>
+      <ul class="toc-grid">
+        <li><a href="#sec-01"><span>01</span> What D.A.D.D.L.E. is</a></li>
+        <li><a href="#sec-02"><span>02</span> Quick start (Desktop App)</a></li>
+        <li><a href="#sec-03"><span>03</span> Managed file lifecycle (Crashsite)</a></li>
+        <li><a href="#sec-04"><span>04</span> Configuration &amp; TRACE docking</a></li>
+        <li><a href="#sec-05"><span>05</span> Asset folder structure</a></li>
+        <li><a href="#sec-06"><span>06</span> D.A.D.D.L.E. Studio overview</a></li>
+        <li><a href="#sec-07"><span>07</span> Scene backgrounds (Layer 1)</a></li>
+        <li><a href="#sec-08"><span>08</span> Method 1: Path &amp; Sprite Strip (Layer 3)</a></li>
+        <li><a href="#sec-09"><span>09</span> Method 2: Pulse / Point Effect (Layer 3)</a></li>
+        <li><a href="#sec-10"><span>10</span> Method 3: Weather Loop (Layer 2)</a></li>
+        <li><a href="#sec-11"><span>11</span> Using the AI assistant &amp; troubleshooting</a></li>
+      </ul>
+    </nav>
+
+    <div class="part-divider">Part I · D.A.D.D.L.E. Desktop App</div>
+
+    <section id="sec-01">
+      <h2><span class="sec-num">01</span> What D.A.D.D.L.E. is</h2>
+      <p>
+        <strong>D.A.D.D.L.E.</strong> is a compact, standalone desktop window (<code>444 × 815 px</code>) that gives temporary desktop files a visible home inside a calm, evolving cityscape. Instead of letting downloads, notes, and screenshots pile up across your desktop, you drop them directly into the visual scene.
+      </p>
+      <p>The ecosystem consists of two independent local tools:</p>
+      <ul>
+        <li><strong>D.A.D.D.L.E. App (<code>daddle_app</code>):</strong> The main desktop window. Renders a 3-layer scene (<code>444 × 790 px</code>) that shifts automatically across day, night, seasons, weather cycles, and ambient events while managing dropped files through a safe, recoverable lifecycle.</li>
+        <li><strong>D.A.D.D.L.E. Studio (<code>daddle_studio</code>):</strong> An optional local web UI (<code>127.0.0.1</code>) for preparing backgrounds, keying out sprites, plotting movement paths, and exporting ready-to-use RGBA sprite sheets.</li>
+      </ul>
+      <div class="callout">
+        <strong>Local and non-intrusive by design:</strong> D.A.D.D.L.E. requires no internet connection, never reads or uploads the contents of your dropped files, and never permanently deletes files by default — expired items are routed safely to your system Recycle Bin or Trash.
+      </div>
+    </section>
+
+    <section id="sec-02">
+      <h2><span class="sec-num">02</span> Quick start (Desktop App)</h2>
+      <ol>
+        <li><strong>Launch D.A.D.D.L.E.</strong> Run the standalone executable (or <code>python main.py</code>). Only one instance runs at a time — launching it again raises the existing window to the foreground.</li>
+        <li><strong>Drop files into the scene.</strong> Drag any supported file from your desktop or file manager onto the <code>444 × 790</code> visual canvas.</li>
+        <li><strong>Watch the scene respond.</strong> Accepted files are moved immediately into <code>Desktop/crashsite/crater/</code>, updating <code>last_drop.json</code> and occasionally triggering a calm ambient event (<code>25%</code> chance on drop).</li>
+        <li><strong>Dock to GameBridge (Windows).</strong> Toggle the <strong>TRACE</strong> switch in the bottom bar to snap D.A.D.D.L.E. flush against the right edge of an active <strong>G.A.M.E. B.R.I.D.G.E.</strong> window.</li>
+      </ol>
+      <figure class="narrow">
+        <img src="assets/daddle_app_window.png" alt="D.A.D.D.L.E. desktop window showing the 444x790 winter drop scene and bottom TRACE control bar" />
+        <figcaption>D.A.D.D.L.E. desktop window (444 × 815 px) — the main 444 × 790 drop zone above the 25 px TRACE control bar.</figcaption>
+      </figure>
+    </section>
+
+    <section id="sec-03">
+      <h2><span class="sec-num">03</span> Managed file lifecycle (Crashsite)</h2>
+      <p>Every file dropped onto D.A.D.D.L.E. is managed inside a <code>crashsite/</code> folder created automatically on your Desktop (resolved via Windows Known Folders or Linux XDG Desktop).</p>
+      <table>
+        <thead>
+          <tr><th>Stage</th><th>Folder</th><th>Retention</th><th>What happens</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Crater</strong></td>
+            <td><code>Desktop/crashsite/crater/</code></td>
+            <td>30 days</td>
+            <td>Active landing zone for newly dropped files. Metadata and original source paths are tracked in <code>dd_state.json</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Wreckage</strong></td>
+            <td><code>Desktop/crashsite/wreckage/</code></td>
+            <td>7 days</td>
+            <td>Files untouched in <code>crater/</code> for 30 days move here automatically during startup cleanup. Dropping a wreckage file back onto the window restores it to <code>crater/</code> with a fresh 30-day timer.</td>
+          </tr>
+          <tr>
+            <td><strong>3. System Trash</strong></td>
+            <td>Recycle Bin / XDG Trash</td>
+            <td>System managed</td>
+            <td>After 7 days in <code>wreckage/</code>, files are sent to the Windows Recycle Bin (<code>SHFileOperationW</code>) or FreeDesktop XDG Trash (<code>~/.local/share/Trash</code>) so they remain recoverable.</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>Blocked file types</h3>
+      <p>To prevent accidental staging of installers, scripts, or compressed archives, D.A.D.D.L.E. rejects folders and the following extensions on drop:</p>
+      <p><code>.zip</code> <code>.rar</code> <code>.7z</code> <code>.tar</code> <code>.gz</code> <code>.exe</code> <code>.msi</code> <code>.bat</code> <code>.cmd</code> <code>.ps1</code> <code>.sh</code> <code>.com</code> <code>.scr</code></p>
+    </section>
+
+    <section id="sec-04">
+      <h2><span class="sec-num">04</span> Configuration &amp; TRACE docking</h2>
+      <h3>Hemisphere configuration</h3>
+      <p>D.A.D.D.L.E. automatically selects seasonal backgrounds and weather rules based on your system clock (daytime <code>06:00–17:59</code>, nighttime <code>18:00–05:59</code>). Edit <code>config/daddle_config.json</code> beside the application to switch hemispheres:</p>
+      <pre>{
+  "hemisphere": "north"
+}</pre>
+      <p>Set <code>"hemisphere"</code> to <code>"north"</code> (default) or <code>"south"</code> to invert seasons automatically.</p>
+      <h3>Win32 TRACE docking</h3>
+      <p>On Windows, enabling <strong>TRACE</strong> in the bottom <code>25 px</code> bar tracks the extended frame bounds (<code>DWMWA_EXTENDED_FRAME_BOUNDS</code>) of any visible <strong>G.A.M.E. B.R.I.D.G.E.</strong> window and keeps D.A.D.D.L.E. docked seamlessly alongside it. On Linux (XFCE/MATE), the TRACE switch is hidden automatically.</p>
+    </section>
+
+    <section id="sec-05">
+      <h2><span class="sec-num">05</span> Asset folder structure</h2>
+      <p>All visual assets live in <code>assets/</code> beside the D.A.D.D.L.E. executable and are composited in real time in RAM at <code>80 ms</code> per frame (<code>12.5 FPS</code>):</p>
+      <pre>daddle_app/
+├── config/
+│   └── daddle_config.json          # "north" or "south" hemisphere setting
+└── assets/
+    ├── bg_placeholder.png          # Fallback background (444 × 790)
+    ├── bg/                         # Layer 1: Season, time of day &amp; ground weather
+    │   ├── spring/                 # day.png, day_weather.png, night.png, night_weather.png
+    │   ├── summer/                 # day.png, day_weather.png, night.png, night_weather.png
+    │   ├── autumn/                 # day.png, day_weather.png, night.png, night_weather.png
+    │   └── winter/                 # day.png, day_weather.png, night.png, night_weather.png
+    ├── weather/                    # Layer 2: 3-step weather cycles (444*N × 790 RGBA)
+    │   ├── rain_start.png          # Onset sequence (snow_* only plays in winter)
+    │   ├── rain_loop.png           # Seamless continuous precipitation loop
+    │   └── rain_stop.png           # Fading sequence before returning to clear sky
+    └── random/                     # Layer 3: One-shot ambient &amp; drop events (444*N × 790 RGBA)
+        ├── balloon.png
+        ├── magpies.png
+        └── subway1.png</pre>
+    </section>
+
+    <div class="part-divider">Part II · D.A.D.D.L.E. Studio (Custom Assets &amp; Animations)</div>
+
+    <section id="sec-06">
+      <h2><span class="sec-num">06</span> D.A.D.D.L.E. Studio overview</h2>
+      <p><strong>D.A.D.D.L.E. Studio</strong> is a local browser-based workstation (<code>127.0.0.1</code>) that turns ordinary images into exact <code>444 × 790 RGBA</code> sprite sheets without requiring Photoshop, After Effects, or manual pixel math.</p>
+      <ul>
+        <li><strong>Workspace &amp; Output:</strong> Drop your reference background and source images into <code>workspace/</code> and click <strong>Refresh (F5)</strong>. Exported sprite sheets are saved directly into <code>output/</code>.</li>
+        <li><strong>Interactive Stage &amp; Layer Compositor:</strong> Click directly on the <code>444 × 790</code> scene to set start/end coordinates, visualize clip-mask polygons, and preview <strong>L1 Background + L2 Weather + L3 Event</strong> together in real time.</li>
+        <li><strong>Clean auto-shutdown:</strong> Closing the browser tab (or clicking <strong>Quit Studio</strong>) automatically stops the local Python server.</li>
+      </ul>
+      <figure class="narrow">
+        <img src="assets/daddle_studio_stage.png" alt="D.A.D.D.L.E. Studio interactive 444x790 stage with START and END markers, clip-mask polygon, and Layer Compositor" />
+        <figcaption>D.A.D.D.L.E. Studio stage — interactive coordinate markers (green START, red END), yellow clip-mask polygon over the tunnel opening, and the 3-layer compositor below.</figcaption>
+      </figure>
+    </section>
+
+    <section id="sec-07">
+      <h2><span class="sec-num">07</span> Scene backgrounds (Layer 1)</h2>
+      <p>D.A.D.D.L.E. swaps the entire background image depending on season, time of day, and weather state rather than drawing wet asphalt or snow cover as transparent overlays.</p>
+      <ol>
+        <li>Generate or edit a portrait <code>9:16</code> scene image keeping the exact same camera angle, buildings, and proportions.</li>
+        <li>Save the image as <code>bg.png</code> (or <code>bg.jpg</code>) inside <code>daddle_studio/workspace/</code>.</li>
+        <li>Press <strong>Refresh (F5)</strong> in Studio — it automatically scales and center-crops the file to <code>bg_444x790.png</code>.</li>
+        <li>Copy the resulting <code>bg_444x790.png</code> into <code>daddle_app/assets/bg/&lt;season&gt;/</code> renamed to <code>day.png</code>, <code>day_weather.png</code>, <code>night.png</code>, or <code>night_weather.png</code>.</li>
+      </ol>
+    </section>
+
+    <section id="sec-08">
+      <h2><span class="sec-num">08</span> Method 1: Path &amp; Sprite Strip (Layer 3)</h2>
+      <p>Select <strong>1. Path / Sprite Strip</strong> in <strong>Step 2</strong> to animate objects moving across the scene (trains, boats, drones) or multi-frame character strips (walking pedestrians, flying birds).</p>
+      <figure>
+        <img src="assets/daddle_studio_step1_2.png" alt="D.A.D.D.L.E. Studio Step 1 Workspace Files and Step 2 Animation Method and Keying" />
+        <figcaption>Step 1 &amp; Step 2 — selecting a source sprite from workspace/ and configuring corner-color background removal.</figcaption>
+      </figure>
+      <table>
+        <thead><tr><th>Setting</th><th>What it controls</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Background removal (Alpha)</strong></td><td>Choose <code>Already transparent PNG (RGBA)</code>, <code>Solid corner color → Transparent</code> (samples the four image corners with adjustable <strong>Color tolerance</strong>), or <code>Black glow → Transparent</code> for light effects on <code>#000000</code>.</td></tr>
+          <tr><td><strong>X1, Y1 → X2, Y2</strong></td><td>Start and end center coordinates in pixels (<code>0–444</code> width, <code>0–790</code> height). Click once on the stage for <code>START</code> and a second time for <code>END</code>. Points may sit outside the canvas so objects enter and exit smoothly.</td></tr>
+          <tr><td><strong>Start scale / End scale</strong></td><td>Linearly scales the sprite along its path (e.g., <code>0.70</code> → <code>1.20</code> for depth perspective, or <code>1.0</code> → <code>1.0</code> for constant size).</td></tr>
+          <tr><td><strong>Base width px &amp; Frames (N)</strong></td><td>Target width in pixels at scale <code>1.0</code>, and total output frame count (each frame plays for <code>80 ms</code>).</td></tr>
+          <tr><td><strong>Frames in source image</strong></td><td>Set to <code>1</code> for a single static sprite, or <code>2+</code> (e.g., <code>4</code> or <code>6</code>) when slicing an equal-width horizontal sprite strip without shifting foot baselines.</td></tr>
+          <tr><td><strong>Optional clip-mask polygon</strong></td><td>Comma- or space-separated <code>X,Y</code> vertices defining the visible window where the sprite is rendered (e.g., hiding a subway train behind rock walls outside the tunnel shaft).</td></tr>
+        </tbody>
+      </table>
+      <figure>
+        <img src="assets/daddle_studio_step3_4.png" alt="D.A.D.D.L.E. Studio Step 3 Coordinates, Scale and Frames and Step 4 Create Sprite Sheet" />
+        <figcaption>Step 3 &amp; Step 4 — configuring path coordinates, scale, clip-mask polygon, and exporting the final RGBA sprite sheet.</figcaption>
+      </figure>
+    </section>
+
+    <section id="sec-09">
+      <h2><span class="sec-num">09</span> Method 2: Pulse / Point Effect (Layer 3)</h2>
+      <p>Select <strong>2. Pulse / Point Effect</strong> for stationary animations centered at a single point <code>(X1, Y1)</code> — such as flickering neon signs, sparks, or shockwaves.</p>
+      <ul>
+        <li><strong>Source preparation:</strong> Create the light effect centered on a pure black (<code>#000000</code>) background and choose <code>Black glow → Transparent</code>.</li>
+        <li><strong>Soft glow option:</strong> Enable <strong>Soft glow</strong> to gently pulse opacity between <code>55%</code> and <code>100%</code> instead of fading all the way to <code>0%</code>.</li>
+        <li><strong>Full-frame overlays:</strong> Setting <strong>Base width px</strong> to <code>444</code> centers the effect across the entire <code>444 × 790</code> frame.</li>
+      </ul>
+    </section>
+
+    <section id="sec-10">
+      <h2><span class="sec-num">10</span> Method 3: Weather Loop (Layer 2)</h2>
+      <p>Select <strong>3. Weather Loop (AI weather tile 9:16)</strong> to generate a complete 3-file weather cycle from a single <code>444 × 790 px</code> weather tile on a pure black (<code>#000000</code>) background.</p>
+      <div class="callout warn">
+        <strong>Top &amp; bottom Safe Zones:</strong> Keep the top 10% and bottom 10% of your weather tile pure black (<code>#000000</code>) with no raindrops or snowflakes touching the upper or lower edges. This guarantees seamless vertical scrolling with zero visible seams.
+      </div>
+      <p>Clicking <strong>CREATE LAYER</strong> with base name <code>rain</code> (or <code>snow</code>) exports three synchronized sprite sheets into <code>output/</code>:</p>
+      <ul>
+        <li><code>&lt;name&gt;_start.png</code> — Precipitation enters from the top of the frame.</li>
+        <li><code>&lt;name&gt;_loop.png</code> — Seamless continuous loop while weather is active.</li>
+        <li><code>&lt;name&gt;_stop.png</code> — Precipitation clears downward until the sky is empty.</li>
+      </ul>
+      <p>Use the <strong>Test cycle: Start → Loop → Stop</strong> button in the Layer Compositor to verify the full transition before copying all three files into <code>daddle_app/assets/weather/</code>.</p>
+    </section>
+
+    <section id="sec-11">
+      <h2><span class="sec-num">11</span> Using the AI assistant &amp; troubleshooting</h2>
+      <h3>Step-by-step AI workflow (AI_MANUAL.md)</h3>
+      <p>You do not need to calculate pixel coordinates or write image-generation prompts by hand. Open tab <strong>2. Manual &amp; AI-Prompt</strong> in D.A.D.D.L.E. Studio, click <strong>Copy AI instruction</strong>, and paste it into your AI assistant along with <code>AI_MANUAL.md</code> and your <code>bg_444x790.png</code>. The assistant will guide you one step at a time and provide exact numbers to enter into Studio.</p>
+      <h3>Troubleshooting</h3>
+      <table>
+        <thead><tr><th>Symptom</th><th>How to resolve it</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Sprite sheet rejected by D.A.D.D.L.E. App</strong></td><td>Every strip must have exact height <code>790 px</code> and width divisible by <code>444 px</code> (<code>444 × N</code>). Always export via Studio rather than resizing strips manually.</td></tr>
+          <tr><td><strong>Checkerboard pattern instead of transparency</strong></td><td>Never ask an image generator for a "transparent background". Generate sprites on a solid single-color background (Corner key) or pure <code>#000000</code> (Black glow).</td></tr>
+          <tr><td><strong>Colored halo around keyed sprite</strong></td><td>Increase <strong>Color tolerance (corner-key)</strong> in Step 2 (e.g., from <code>28</code> to <code>45–60</code>) and re-render.</td></tr>
+          <tr><td><strong>Snow weather never triggers</strong></td><td>By design, weather sets containing <code>snow</code> in their filename only run during winter (automatically adjusted for northern or southern hemisphere).</td></tr>
+          <tr><td><strong>TRACE switch is missing</strong></td><td>TRACE docking uses Win32 DWM APIs and is only available on Windows.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <span>D.A.D.D.L.E. v0.9 · MIT License — TheHuManInTheMiddle</span>
+      <div class="footer-links">
+        <a href="../daddle.html">D.A.D.D.L.E. Overview</a>
+        <a href="../index.html">Home</a>
+        <a href="https://github.com/TheHuManInTheMiddle">GitHub</a>
+      </div>
+    </footer>
+  </main>
+
+</body>
+</html>
