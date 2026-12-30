@@ -4,7 +4,15 @@
 
 ## Projects
 
-- [AIDE](https://github.com/TheHuManInTheMiddle/AIDE): Standalone local desktop tool (MIT) for inspecting project directories, selecting material, flagging sensitive files, and exporting portable project representations without cloud dependencies.
+- [A.I.D.E. — Archive · Identify · Determine · Export](https://github.com/TheHuManInTheMiddle/AIDE): Standalone local-first desktop application (MIT) for software project inspection, selective repository archiving, source code snapshots, and structured project exports. Built with Python and CustomTkinter, with a Python standard-library-based core. Supports Windows and Linux.
+  - **Project inspection:** Scan local project directories and inspect files and folder structures.
+  - **Selective export:** Choose which files and folders to include in project snapshots.
+  - **Export formats:** Generate Markdown, plain-text, ASCII directory trees, and JSON manifests.
+  - **Sensitive-file detection:** Identify and exclude files matching known sensitive filename patterns. Detection is filename-based, not full-content secret scanning.
+  - **Path sanitization:** Remove absolute local filesystem paths from ordinary exported documentation and public manifests.
+  - **AIDE Box:** Keep generated exports and internal application data in a dedicated output structure, separate from the source project.
+  - **Extensible plugins:** Add optional export and packaging workflows, including ZIP, Markdown-to-PDF, GBP packaging, and standalone executable building.
+  - **Local-first workflow:** Core scanning and export run locally without mandatory cloud services or API keys.
   - [Project overview](https://thehumaninthemiddle.github.io/aide.html)
 
 - [GameBridge](https://github.com/TheHuManInTheMiddle/GameBridge): Local middleware layer (MIT) connecting a human, a local AI, and existing applications via plugins and adapters while keeping the human in control.
@@ -12,12 +20,18 @@
 - [GameBridge Plugins](https://github.com/TheHuManInTheMiddle/GameBridge-Plugins): Source folders and packaged `.gbp` plugins and adapters for the GameBridge ecosystem.
   - [Plugin overview](https://thehumaninthemiddle.github.io/plugins.html)
 
-- [DADDLE](https://github.com/TheHuManInTheMiddle/DADDLE): Local-first desktop drop zone and living visual environment shaped by time of day, seasons, and weather, accompanied by DADDLE Studio.
+- [D.A.D.D.L.E. — Drag · And · Drop · Detect · Launch · Event](https://github.com/TheHuManInTheMiddle/DADDLE): Local-first desktop drop zone and living visual environment (MIT) combining digital art with lightweight file management for Windows and Linux.
+  - **Living desktop scene:** A 444 × 790 px cityscape that shifts automatically across day, night, seasons, weather cycles, and ambient events.
+  - **Safe file lifecycle (Crashsite):** Dropped files move to `Desktop/crashsite/crater/` (30 days), then `wreckage/` (7 days), before routing safely to the system Trash.
+  - **D.A.D.D.L.E. Studio:** Local browser-based tool (`127.0.0.1`) for keying sprites, plotting paths, and exporting custom 444 × 790 RGBA sprite sheets.
+  - **GameBridge integration:** Supports Win32 TRACE docking to snap alongside an active GameBridge window on Windows.
   - [Project overview](https://thehumaninthemiddle.github.io/daddle.html)
+
 
 ## Documentation
 
 - [AIDE User Manual](https://thehumaninthemiddle.github.io/manuals/AIDE_User_Manual.html): User documentation for AIDE v1.1.0, including setup, scanning, selection, export formats, settings, plugins, and troubleshooting.
+- [D.A.D.D.L.E. User Manual](https://thehumaninthemiddle.github.io/manuals/daddle_user_manual.html): User documentation for D.A.D.D.L.E. App and Studio v0.9, covering the desktop drop zone, Crashsite file lifecycle, TRACE docking, asset folder structure, and custom sprite-sheet creation.
 
 ## Principles & Methodology
 
